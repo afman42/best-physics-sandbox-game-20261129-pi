@@ -2,8 +2,8 @@
 import assert from 'node:assert/strict';
 import { mkdirSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
-const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
-const browser = await chromium.launch({ executablePath: process.env.CHROME, headless: true, args: ['--no-sandbox'] });
+import { chromium } from 'playwright-core';
+const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
 const errors = [], external = [];
 const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1, offline: true });
 await context.addInitScript(() => {

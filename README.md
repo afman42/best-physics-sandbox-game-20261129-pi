@@ -52,11 +52,11 @@ node tests/package.mjs
 
 The numerical fixtures cover contact detection, resting contacts, an eight-second six-block tower, angular response, thin-plank tunnelling, fixed bodies, impulses and deterministic replay. Package checks verify the vendor hash, local references, four image caps, identical repeated builds and a build launched from a different working directory.
 
-The optional real-Chrome suite needs a separately installed `playwright-core` and Chrome binary. Neither is shipped with the game:
+The optional real-Chrome suite needs `playwright-core` installed where Node can resolve it and its matching Chromium browser. Neither is shipped with the game:
 
 ```sh
-PLAYWRIGHT_MODULE=/absolute/path/to/playwright-core/index.mjs \
-CHROME=/absolute/path/to/chrome \
+npm install --no-save --package-lock=false playwright-core
+npx playwright-core install chromium
 node tests/browser.mjs
 ```
 
