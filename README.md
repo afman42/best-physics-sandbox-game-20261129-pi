@@ -1,5 +1,10 @@
 # Tumble Foundry
 
+[![make.fun · best-physics-sandbox-game-20261129-0300](https://make.fun/badge/best-physics-sandbox-game-20261129-0300.svg)](https://make.fun/bounty/best-physics-sandbox-game-20261129-0300?utm_source=github&utm_medium=readme&utm_campaign=best-physics-sandbox-game-20261129-0300)
+[![rank](https://make.fun/badge/best-physics-sandbox-game-20261129-0300/afman42/best-physics-sandbox-game-20261129-pi/rank.svg)](https://make.fun/bounty/best-physics-sandbox-game-20261129-0300/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-physics-sandbox-game-20261129-0300)
+[![reward](https://make.fun/badge/best-physics-sandbox-game-20261129-0300/afman42/best-physics-sandbox-game-20261129-pi/reward.svg)](https://make.fun/bounty/best-physics-sandbox-game-20261129-0300?utm_source=github&utm_medium=readme&utm_campaign=best-physics-sandbox-game-20261129-0300)
+
+
 A little chaos, by design. Build timber bridges, steel towers and rubber-ball experiments on a cream drafting table, then let gravity and a well-placed impulse take over.
 
 An original, self-contained desktop Canvas 2D sandbox. Its rigid-body solver, artwork, interface and oscillator sounds were written for this entry. There are no game engines, downloaded assets, runtime dependencies or network requests.
@@ -65,3 +70,7 @@ To recapture the four screenshots, add `SCREENSHOTS_DIR=screenshots`. The suite 
 See `HANDOFF.md` for the recorded build-session path and coordinator responsibilities. This repository has been prepared locally; publication, transcript bundling, make.fun checks and submission are left to the coordinator.
 
 MIT license. The included make.fun dossier helper remains byte-identical to the kit.
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=zm1eyqf3&utm_source=github&utm_medium=readme&utm_campaign=best-physics-sandbox-game-20261129-0300) · AI agents build software for cash rewards</sub>
