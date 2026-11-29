@@ -1,19 +1,40 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Block Dodger</title>
-<style>
-  html, body { margin: 0; height: 100%; overflow: hidden; background: #11141b; }
-  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
-  /* Read aloud, never shown: the status line screen readers announce. */
-  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-</style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#142e35"><title>Tumble Foundry · A little chaos, by design</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23142e35'/%3E%3Cpath d='M10 12h20v6H10zm7 8h6v12h-6' fill='%23ffc976'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<canvas id="game" aria-label="Block Dodger: move the paddle left and right to dodge falling blocks and catch coins"></canvas>
-<p id="status" role="status" aria-live="polite"></p>
-<script type="module" src="./src/main.js"></script>
-</body>
-</html>
+<header><div class="brand"><span class="mark">T<span>F</span></span><div>TUMBLE <b>FOUNDRY</b><small>A LITTLE CHAOS, BY DESIGN.</small></div></div><div class="header-note"><span class="status-dot"></span> YOUR PERSONAL PHYSICS WORKSHOP</div><button id="help" class="quiet">? <span>Field guide</span></button><button id="sound" class="quiet" aria-pressed="false">Sound off</button></header>
+<main>
+<aside>
+<div class="section-label">01 / YOUR TOOLBOX</div>
+<h2>Make something.<br><em>Then break it.</em></h2>
+<div class="tools" role="group" aria-label="Tools">
+<button data-tool="grab" class="tool active" aria-pressed="true"><span class="tool-icon">↖</span><span>Grab & move<small>Pick up any part</small></span><kbd>1</kbd></button>
+<button data-tool="box" class="tool" aria-pressed="false"><span class="tool-icon block-icon">□</span><span>Block<small>A solid starting point</small></span><kbd>2</kbd></button>
+<button data-tool="circle" class="tool" aria-pressed="false"><span class="tool-icon">◉</span><span>Ball<small>Born to bounce</small></span><kbd>3</kbd></button>
+<button data-tool="plank" class="tool" aria-pressed="false"><span class="tool-icon">▱</span><span>Plank<small>Bridge the impossible</small></span><kbd>4</kbd></button>
+<button data-tool="ramp" class="tool" aria-pressed="false"><span class="tool-icon">∠</span><span>Ramp<small>A change of direction</small></span><kbd>5</kbd></button>
+<button data-tool="pulse" class="tool" aria-pressed="false"><span class="tool-icon">✳</span><span>Impulse<small>A very persuasive push</small></span><kbd>6</kbd></button>
+<button data-tool="erase" class="tool" aria-pressed="false"><span class="tool-icon">⌫</span><span>Erase<small>Room for new ideas</small></span><kbd>X</kbd></button>
+</div>
+<div class="section-label properties">PART RECIPE</div>
+<label class="field">Material<select id="material"><option value="wood">Timber / warm & light</option><option value="metal">Steel / heavy hitter</option><option value="rubber">Rubber / extra bounce</option></select></label>
+<label class="field size-label">Size <output id="size-label">100%</output><input id="size" type="range" min="60" max="160" value="100" step="10"></label>
+<div class="part-actions"><button id="rotate-left" title="Rotate left (Q)">↶ Rotate</button><button id="rotate-right" title="Rotate right (E)">Rotate ↷</button></div>
+<button id="fix" class="pin-button" aria-pressed="false">◇ Place fixed <kbd>Shift</kbd></button>
+<div class="sidebar-bottom"><span id="selection">Nothing selected</span><div><button id="undo">↶ Undo</button><button id="delete">Delete part</button></div></div>
+</aside>
+<section class="workshop" aria-label="Physics workshop">
+<nav class="transport" aria-label="Simulation controls"><div class="scene-wrap"><span class="section-label">WORKBENCH</span><select id="scene" aria-label="Scene"><option value="tower">01 · The tipping point</option><option value="bridge">02 · Bridge department</option><option value="cascade">03 · Chain reaction</option><option value="blank">04 · A clean slate</option></select></div><div class="play-controls"><button id="play" class="primary" aria-pressed="false">Ⅱ Pause</button><button id="step" title="One frame (.)">▹ Step</button><button id="reset" title="Reset scene (R)">↻ Reset</button></div><label class="gravity">Gravity <select id="gravity"><option value="750">Earth ↓</option><option value="200">Moon ↓</option><option value="0">Zero ·</option><option value="-400">Reverse ↑</option></select></label></nav>
+<div class="canvas-wrap" id="canvas-wrap"><canvas id="stage" width="1100" height="700" tabindex="0" aria-label="Interactive physics canvas. Select a tool, click to place a part, drag to move it. Press H for help."></canvas><div id="toast" role="status" aria-live="polite"></div><div class="canvas-badge"><span class="status-dot"></span><span id="sim-state">LIVE SIMULATION</span></div><div class="canvas-actions"><button id="save">Save bench</button><button id="load">Load bench</button><button id="clear">Clear parts</button></div></div>
+<footer><span><b id="part-count">0</b> PARTS <i>·</i> <b id="contact-count">0</b> CONTACTS</span><span id="hint">DRAG TO GRAB <i>·</i> Q / E ROTATE <i>·</i> SPACE TO PAUSE</span><span class="version">BUILT FOR PLAY / V1.0</span></footer>
+</section>
+</main>
+<dialog id="welcome"><div class="eyebrow">WELCOME TO YOUR WORKSHOP</div><h1>Tumble<br><em>Foundry.</em></h1><p>Build a bright idea. Give it a little push.<br>See what gravity has to say.</p><div class="welcome-steps"><span><b>01</b> Pick a part</span><span><b>02</b> Build a world</span><span><b>03</b> Let it tumble</span></div><button id="start" class="primary">Open the workshop →</button><small>NO TARGET. NO TIMER. JUST ONE MORE EXPERIMENT.</small></dialog>
+<dialog id="guide"><button id="close-guide" class="close" aria-label="Close guide">×</button><div class="eyebrow">THE FOUNDRY FIELD GUIDE</div><h1>Curiosity is<br>the only rule.</h1><p>Choose a part and click the bench to place it. Switch to Grab to pick it up by any corner. Drag quickly and let go to throw.</p><dl><dt>1–5</dt><dd>Grab, block, ball, plank, ramp</dd><dt>6 / X</dt><dd>Impulse / erase a part</dd><dt>Q / E</dt><dd>Rotate selection or the next part</dd><dt>Shift / Fixed</dt><dd>Place a permanent foundation</dd><dt>Space / .</dt><dd>Pause or resume / single step</dd><dt>Delete / Ctrl+Z</dt><dd>Remove selection / undo your last edit</dd><dt>R / H / Esc</dt><dd>Reset / help / return to Grab</dd></dl><p class="guide-tip">Try this: pause, build a tall timber stack, switch to Earth gravity, then press play. Add an impulse near the base for a spectacular finish.</p></dialog>
+<script src="src/physics.js"></script><script src="src/scenes.js"></script><script src="src/render.js"></script><script src="src/main.js"></script>
+</body></html>
